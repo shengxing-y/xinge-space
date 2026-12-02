@@ -17,6 +17,17 @@ python pin-feature.test.py
 
 `verify.py` 在临时目录初始化与验证数据库，不读取个人数据。
 
+React 迁移工程另需 Node.js 22.22.2+，在 `frontend/` 中执行：
+
+```sh
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+npm run build
+```
+
+`frontend/dist/` 仅用于迁移预览，不提交或替换正式 `site/`。迁移进度与限制见 [MIGRATION.md](frontend/MIGRATION.md)。
+
 ## 变更与版本
 
 - 使用分支开发，保持每次变更范围清楚，提交信息使用简洁英文。

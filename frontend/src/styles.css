@@ -1,0 +1,191 @@
+body { margin: 0; }
+
+.react-journal {
+  --rj-paper: #373044;
+  --rj-card-top: #50465f;
+  --rj-card-bottom: #3b344a;
+  --rj-ink: #f8eddf;
+  --rj-soft: #e0ced0;
+  --rj-muted: #c5b4c2;
+  --rj-line: #75617e;
+  --rj-accent: #f0cb8a;
+  --rj-red: #ec977e;
+  --rj-blue: #afc1e7;
+  --rj-purple: #d0b6e6;
+  --rj-input: #3b324a;
+  --rj-verse-top: #5a4960;
+  --rj-verse-bottom: #383046;
+  --rj-hover: rgb(251 215 176 / 8%);
+  --rj-shadow: rgb(24 17 34 / 12%);
+  min-height: 100vh;
+  color: var(--rj-ink);
+  background: radial-gradient(ellipse 50% 35% at 90% 65%, rgb(234 151 98 / 18%), transparent 75%), linear-gradient(180deg, #252d48 0, #65506d 380px, #956775 680px, var(--rj-paper) 980px);
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+
+.react-journal[data-theme='dawn'] {
+  background: linear-gradient(180deg, #050a13 0, #122437 650px, #080f1b 980px);
+  --rj-paper: #080f1b;
+  --rj-card-top: #152636;
+  --rj-card-bottom: #101c29;
+  --rj-ink: #e9edf6;
+  --rj-soft: #ccd8e8;
+  --rj-muted: #b4c3da;
+  --rj-line: #536c89;
+  --rj-accent: #c4d7f5;
+  --rj-red: #dfb5c3;
+  --rj-blue: #a9c9ec;
+  --rj-purple: #c7bfe4;
+  --rj-input: #202e44;
+  --rj-verse-top: #354662;
+  --rj-verse-bottom: #202d44;
+  --rj-hover: rgb(185 212 255 / 8%);
+  --rj-shadow: rgb(8 17 31 / 16%);
+}
+
+.react-journal *,
+.react-journal *::before,
+.react-journal *::after { box-sizing: border-box; }
+.react-journal a { color: inherit; text-underline-offset: 4px; }
+.react-journal button,
+.react-journal input { font: inherit; }
+.react-journal button,
+.react-journal input { color: var(--rj-ink); background: var(--rj-input); border: 1px solid var(--rj-line); border-radius: 5px; }
+.react-journal button { cursor: pointer; padding: 7px 14px; }
+.react-journal button:hover { background: var(--rj-hover); }
+.react-journal :focus-visible { outline: 2px solid var(--rj-accent); outline-offset: 4px; }
+.react-journal h1,
+.react-journal h2,
+.react-journal h3,
+.react-journal p { margin: 0; }
+.react-journal img { display: block; max-width: 100%; }
+.react-journal .rj-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.react-journal .rj-skip { position: fixed; top: 12px; left: 16px; z-index: 10; padding: 8px 16px; background: var(--rj-input); transform: translateY(-180%); }
+.react-journal .rj-skip:focus { transform: translateY(0); }
+
+.react-journal .rj-header {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 27px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-bottom: 1px solid var(--rj-line);
+}
+.react-journal .rj-brand { display: flex; align-items: center; gap: 13px; text-decoration: none; flex-shrink: 0; font-size: 22px; letter-spacing: 3px; }
+.react-journal .rj-brand small { display: block; font: 9px/1.8 Georgia, serif; letter-spacing: 2px; color: var(--rj-muted); }
+.react-journal .rj-seal { border:1px solid #ac503b;border-radius:3px;padding:7px 9px;color:#fff0db;background:linear-gradient(150deg,#d56a4d,#ac503b);font-size:19px;line-height:1.25;transform:rotate(-3deg);letter-spacing:0; }
+.react-journal .rj-header nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.react-journal .rj-header nav a { padding: 6px 0; text-decoration: none; color: var(--rj-muted); font-size: 14px; border-bottom: 1px solid transparent; }
+.react-journal .rj-header nav a:hover,
+.react-journal .rj-header nav a[aria-current='page'] { color: var(--rj-accent); border-bottom-color: var(--rj-accent); }
+.react-journal .rj-legacy-button { text-decoration: none; border: 1px solid var(--rj-line); border-radius: 4px; padding: 7px 13px; font-size: 13px; white-space: nowrap; }
+.react-journal .rj-legacy-button:hover { background: var(--rj-hover); }
+.react-journal .rj-unavailable { color: var(--rj-muted); font-size: 12px; }
+.react-journal .rj-main { width: min(100% - 80px, 1280px); margin: 0 auto; }
+.react-journal .rj-migration-note { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 14px 0; font: 11px/1.8 system-ui, sans-serif; color: var(--rj-muted); letter-spacing: .6px; }
+.react-journal .rj-intro { display: grid; grid-template-columns: 1fr 310px; align-items: center; gap: 80px; padding: 52px 28px 72px; }
+.react-journal .rj-eyebrow { color: var(--rj-muted); font-size: 11px; letter-spacing: 2px; margin-bottom: 10px; }
+.react-journal h1,.react-journal h2,.react-journal h3,.react-journal .rj-brand,.react-journal .rj-verse-lines { font-family: 'LXGW WenKai','KaiTi','STKaiti','Noto Serif SC',serif; }
+.react-journal h1 { font-size: clamp(38px, 4.5vw, 60px); font-weight: 500; letter-spacing: 5px; line-height: 1.45; }
+.react-journal h1 > span { color: var(--rj-red); }
+.react-journal .rj-bio { max-width: 600px; margin-top: 20px; color: var(--rj-soft); white-space: pre-line; }
+.react-journal .rj-profile-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 12px; color: var(--rj-accent); }
+.react-journal .rj-pigments { display: flex; align-items: center; gap: 7px; margin-top: 35px; }
+.react-journal .rj-pigments i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--rj-red); opacity: .8; }
+.react-journal .rj-pigments i:nth-child(2) { background: var(--rj-blue); }
+.react-journal .rj-pigments i:nth-child(3) { background: var(--rj-accent); }
+.react-journal .rj-pigments i:nth-child(4) { background: var(--rj-purple); }
+.react-journal .rj-pigments i:nth-child(5) { background: var(--rj-muted); }
+.react-journal .rj-pigments > span { margin-left: 9px; color: var(--rj-muted); font-size: 10px; letter-spacing: 2px; }
+.react-journal .rj-verse { position: relative; min-height: 260px; padding: 34px; border: 1px solid var(--rj-line); border-radius: 4px; background: linear-gradient(150deg, var(--rj-verse-top), var(--rj-verse-bottom)); box-shadow: 8px 12px 28px var(--rj-shadow); }
+.react-journal .rj-verse-lines { display: block; width: fit-content; margin: 0 auto; writing-mode: vertical-rl; font-size: 18px; letter-spacing: 5px; line-height: 2.6; }
+.react-journal .rj-verse-seal { position: absolute; bottom: 54px; left: 27px; border: 1px solid var(--rj-red); color: var(--rj-red); font-size: 12px; padding: 2px; writing-mode: vertical-rl; }
+.react-journal .rj-verse p { margin-top: 27px; text-align: center; font-size: 10px; letter-spacing: 3px; color: var(--rj-muted); }
+.react-journal .rj-context-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 18px; margin: 16px 0 32px; padding: 14px 18px; border-left: 2px solid var(--rj-accent); background: var(--rj-hover); color: var(--rj-soft); font-size: 13px; }
+.react-journal .rj-context-note strong { color: var(--rj-ink); font-weight: 500; }
+.react-journal .rj-context-note a { color: var(--rj-accent); }
+.react-journal .rj-featured { margin-bottom: 52px; }
+.react-journal .rj-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
+.react-journal h2 { font-size: 26px; font-weight: 500; letter-spacing: 2px; }
+.react-journal .rj-count { color: var(--rj-muted); font-size: 12px; white-space: nowrap; }
+.react-journal .rj-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 25px; }
+.react-journal .rj-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.react-journal .rj-filters button { padding: 5px 10px; color: var(--rj-muted); font-size: 12px; background: transparent; border-color: transparent; }
+.react-journal .rj-filters button[aria-pressed='true'] { color: var(--rj-accent); border-color: var(--rj-line); background: var(--rj-hover); }
+.react-journal .rj-search-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.react-journal .rj-search-tools label { min-width: 0; }
+.react-journal .rj-search-tools input { padding: 8px 11px; min-height: 38px; max-width: 100%; font-family: inherit; font-size: 12px; }
+.react-journal .rj-search-tools input::placeholder { color: var(--rj-muted); opacity: 1; }
+.react-journal .rj-search input { width: 195px; }
+
+/* Three paper cards, each about 400px; collapse without cramped columns. */
+.react-journal .rj-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 24px; }
+.react-journal .rj-card { display:flex;flex-direction:column;height:400px;min-width: 0; border: 1px solid var(--rj-line); border-radius: 6px; background: linear-gradient(145deg, var(--rj-card-top), var(--rj-card-bottom)); box-shadow: 0 7px 20px var(--rj-shadow); overflow: hidden; }
+.react-journal .rj-card-main { display:flex;flex:1;min-height:0;flex-direction:column;text-decoration:none; }
+.react-journal .rj-card-main:has(.rj-card-image) .rj-excerpt{display:none}
+.react-journal a.rj-card-main:hover { background: var(--rj-hover); }
+.react-journal .rj-card-image { width:100%;height:120px;flex:none;object-fit:cover; }
+.react-journal .rj-card-copy { display:flex;flex:1;min-height:0;flex-direction:column;padding:23px 24px 21px; }
+.react-journal .rj-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 19px; font-size: 11px; }
+.react-journal .rj-card-meta time { color: var(--rj-muted); font-family: Georgia, serif; letter-spacing: .6px; }
+.react-journal .rj-category { color: var(--rj-red); }
+.react-journal .rj-category-work { color: var(--rj-blue); }
+.react-journal .rj-category-life { color: var(--rj-accent); }
+.react-journal .rj-category-music { color: var(--rj-purple); }
+.react-journal .rj-card-title-row { display: flex; align-items: baseline; gap: 10px; }
+.react-journal .rj-card h3 { font-size: 21px; line-height: 1.6; font-weight:500;letter-spacing:1px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden; }
+.react-journal .rj-pin { font-size: 10px; color: var(--rj-accent); flex-shrink: 0; }
+.react-journal .rj-excerpt { margin-top: 13px; color: var(--rj-soft); font-size: 13px; line-height: 1.95; white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;flex-shrink:0; overflow: hidden; }
+.react-journal .rj-tags { margin-top: 18px; color: var(--rj-muted); font-size: 11px; }
+.react-journal .rj-read-link { display:block;margin-top:auto;padding-top:13px; border-top: 1px solid var(--rj-line); font-size: 11px; color: var(--rj-accent); }
+.react-journal .rj-audio-link { padding: 0 24px 19px; font-size: 12px; color: var(--rj-purple); }
+.react-journal .rj-state { padding: 68px 20px; text-align: center; border: 1px dashed var(--rj-line); border-radius: 5px; }
+.react-journal .rj-state h3 { font-size: 23px; font-weight: 500; letter-spacing: 2px; }
+.react-journal .rj-state p { color: var(--rj-muted); margin: 13px 0; font-size: 14px; }
+.react-journal .rj-state button { margin-top: 9px; color: var(--rj-accent); font-size: 13px; }
+.react-journal .rj-footer { margin-top: 72px; padding: 28px 0 32px; border-top: 1px solid var(--rj-line); display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--rj-muted); }
+.react-journal .rj-footer strong { color: var(--rj-ink); font-size: 16px; font-weight: 500; letter-spacing: 2px; margin-right: 20px; }
+.react-journal .rj-footer span { font-size: 12px; }
+.react-journal .rj-footer small { font-size: 11px; }
+
+@media (max-width: 1140px) {
+  .react-journal .rj-header { flex-wrap: wrap; gap: 18px; padding-inline: 32px; }
+  .react-journal .rj-header nav { order: 3; flex-basis: 100%; }
+  .react-journal .rj-main { width: calc(100% - 64px); }
+  .react-journal .rj-intro { grid-template-columns: 1fr 270px; gap: 35px; padding-inline: 0; }
+  .react-journal .rj-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .react-journal .rj-header { padding: 20px 16px 14px; gap: 16px; }
+  .react-journal .rj-brand { font-size: 20px; }
+  .react-journal .rj-header nav { gap: 6px 18px; }
+  .react-journal .rj-header nav a { font-size: 12px; }
+  .react-journal .rj-legacy-button { font-size: 11px; padding: 6px 9px; }
+  .react-journal .rj-main { width: calc(100% - 32px); }
+  .react-journal .rj-migration-note { font-size: 10px; gap: 2px 10px; }
+  .react-journal .rj-intro { grid-template-columns: 1fr; padding: 32px 4px 44px; gap: 30px; }
+  .react-journal h1 { font-size: 42px; letter-spacing: 3px; }
+  .react-journal .rj-verse { display: none; }
+  .react-journal .rj-bio { font-size: 14px; }
+  .react-journal .rj-pigments { margin-top: 26px; }
+  .react-journal h2 { font-size: 23px; letter-spacing: 1px; }
+  .react-journal .rj-section-heading { gap: 10px; }
+  .react-journal .rj-eyebrow { font-size: 10px; }
+  .react-journal .rj-search-tools { width: 100%; margin-left: 0; flex-wrap: nowrap; }
+  .react-journal .rj-month { flex: 0 1 145px; }
+  .react-journal .rj-search { flex: 1; }
+  .react-journal .rj-search-tools input { width: 100%; min-width: 0; }
+  .react-journal .rj-filters { gap: 3px; }
+  .react-journal .rj-filters button { padding-inline: 8px; }
+  .react-journal .rj-entries { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .react-journal .rj-card-copy { padding: 21px; }
+  .react-journal .rj-featured { margin-bottom: 38px; }
+  .react-journal .rj-footer { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 48px; }
+}

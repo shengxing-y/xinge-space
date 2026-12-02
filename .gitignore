@@ -25,3 +25,9 @@ node_modules/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+
+# React migration preview outputs (never publish personal snapshots in source).
+/frontend/dist/
+/frontend/coverage/
+/frontend/test-results/
+/frontend/playwright-report/

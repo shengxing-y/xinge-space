@@ -6,7 +6,7 @@
 
 ## 简体中文
 
-一个持续生长的个人网站，用来记录工作、生活与创作。当前版本：**0.5.0**。
+一个持续生长的个人网站，用来记录工作、生活与创作。当前版本：**0.6.0**。
 
 ## 功能
 
@@ -73,6 +73,12 @@ python server.py
 在当前真实星图中，鼠标悬停有可靠名称的三等以内亮星，或在手机上轻触，可查看名称、星座及视星等；点空白或按 Escape 收起。只识别未被正文／卡片遮挡的星，金星仍只负责主题切换。星位不随鼠标改变，提示不增加星空重绘或持续动画。
 
 键盘 Tab 可进入“识别当前视野中的亮星”（仅聚焦时可见），方向键遍历，Home／End跳到首尾。名称来自 HYG v4.1；已核实中文名参考香港太空馆[亮星中英对照表](https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-bright-stars.html)，未确认中文名保留英文。可识别星数会随日期、主题、视口和内容遮挡变化；不是每颗暗星都有名称。
+
+### React 迁移预览（第2阶段）
+
+新增独立 `frontend/`，使用 React + TypeScript + Vite。目前已迁移页头、栏目导航、简介、卡片与筛选／精选展示，以及文字阅读器、文章历史路由和复制分享；图片灯箱、音乐和编辑仍明确跳转原版。组件行为、分享与视觉层已分离，预留减少动态和动效清理边界，本轮不预装 React Bits 或其他动画库。根目录正式站点、Python 后端、数据库和 `site/` 没有切换。
+
+进入 `frontend` 后执行 `npm ci --ignore-scripts`、`npm run dev:public`，打开 `http://127.0.0.1:5173/`。公开模式只读已有公开导出；显式本地模式用 `npm run dev:local`，通过只读代理连接原后端。`npm run build` 仅验证迁移预览构建，**不要用 frontend/dist 替换正式 site**。详见 [迁移说明](frontend/MIGRATION.md)。
 
 ### 修改前端源码后
 
@@ -160,7 +166,7 @@ site/
 
 ## English
 
-A growing personal website for work, life, and creative projects. Current version: **0.5.0**.
+A growing personal website for work, life, and creative projects. Current version: **0.6.0**.
 
 ## Features
 
@@ -223,6 +229,8 @@ Old records and v1 backups default missing flags to false; restoring an old back
 - Hover, tap, or keyboard focus shows the date and count. Arrow keys navigate; Home/End select the first/latest date; Escape closes the tooltip. “日期明细” exposes the same data as a table. No continuous chart animation is added.
 
 Named stars of magnitude ≤3 can be identified by desktop hover or a short phone tap, only where unobscured by content. A small tooltip shows name, constellation and visual magnitude. Escape or an outside tap dismisses it. Venus remains the theme control; identification does not move stars or add a canvas animation loop. A focus-visible keyboard entry allows arrow-key/Home/End navigation. Verified Chinese names reference the [Hong Kong Space Museum glossary](https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-bright-stars.html); other entries retain HYG proper names. Available stars depend on the date, theme, viewport and foreground content.
+
+A separate React + TypeScript + Vite migration preview now lives in `frontend/`. Stage 2 includes the header, navigation, intro, cards/filters, internal text reader, legacy-compatible entry history and sharing. Image galleries, playback and editing still link explicitly to the original app. Modal behavior, route state and visual surfaces are separate, with reduced-motion support; no React Bits or animation library is installed yet. Run `npm ci --ignore-scripts` then `npm run dev:public` inside `frontend/` and open `http://127.0.0.1:5173/`. `dev:local` explicitly enables the read-only local API proxy. The original app, database and `site/` are unchanged. Do not deploy `frontend/dist` as the replacement website yet; see [migration notes](frontend/MIGRATION.md).
 
 After editing `src/` or sky source modules, run `python build_assets.py`; validate generated browser entry points with `python build_assets.py --check`. Runtime URLs are unchanged. To update only an existing `site/` export's assets and chart markup without reading the database or deleting media, run `python sync_site.py`. Export new journal content using the full export command below instead.
 
